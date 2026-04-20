@@ -1,0 +1,437 @@
+{
+  "meta": {
+    "name": "The Daily Reflection Tree",
+    "version": "1.0.0",
+    "axes": ["locus", "orientation", "radius"],
+    "description": "A deterministic end-of-day reflection tool grounded in Locus of Control (Rotter, 1954), Growth Mindset (Dweck, 2006), Organizational Citizenship Behavior (Organ, 1988), Psychological Entitlement (Campbell et al., 2004), and Self-Transcendence (Maslow, 1969)."
+  },
+
+  "nodes": [
+
+    {
+      "id": "START",
+      "parentId": null,
+      "type": "start",
+      "text": "Good evening. You made it through another day. Before you close the chapter on it — let's look at it together. This will take about 5 minutes. There are no right answers.",
+      "options": [],
+      "target": "A1_OPEN",
+      "signal": null
+    },
+
+    {
+      "id": "A1_OPEN",
+      "parentId": "START",
+      "type": "question",
+      "text": "Let's start simply. How would you describe today in one word?",
+      "options": ["Productive", "Challenging", "Mixed", "Frustrating"],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A1_D1",
+      "parentId": "A1_OPEN",
+      "type": "decision",
+      "text": "",
+      "options": [
+        { "match": ["Productive", "Mixed"], "next": "A1_Q1_HIGH" },
+        { "match": ["Challenging", "Frustrating"], "next": "A1_Q1_LOW" }
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A1_Q1_HIGH",
+      "parentId": "A1_D1",
+      "type": "question",
+      "text": "You called today \"{A1_OPEN.answer}\". When something went well, what made it happen?",
+      "options": [
+        "I prepared well and it paid off",
+        "I adapted when things shifted",
+        "The team came through",
+        "Honestly, it just worked out"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A1_D2_HIGH",
+      "parentId": "A1_Q1_HIGH",
+      "type": "decision",
+      "text": "",
+      "options": [
+        { "match": ["I prepared well and it paid off", "I adapted when things shifted"], "next": "A1_Q2_INT" },
+        { "match": ["The team came through", "Honestly, it just worked out"], "next": "A1_Q2_EXT" }
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A1_Q1_LOW",
+      "parentId": "A1_D1",
+      "type": "question",
+      "text": "You called today \"{A1_OPEN.answer}\". When things got difficult, what was your first instinct?",
+      "options": [
+        "Figure out what I could still control",
+        "Wait for someone else to step in",
+        "Push through it alone",
+        "Feel stuck and hope it would pass"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A1_D2_LOW",
+      "parentId": "A1_Q1_LOW",
+      "type": "decision",
+      "text": "",
+      "options": [
+        { "match": ["Figure out what I could still control", "Push through it alone"], "next": "A1_Q2_INT" },
+        { "match": ["Wait for someone else to step in", "Feel stuck and hope it would pass"], "next": "A1_Q2_EXT" }
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A1_Q2_INT",
+      "parentId": null,
+      "type": "question",
+      "text": "When you reflect on today's outcomes — the good and the bad — how much of it do you feel you had a hand in?",
+      "options": [
+        "Most of it — I drove the day",
+        "Some of it — I influenced what I could",
+        "A little — it felt mostly out of my hands",
+        "Barely — circumstances ran the show"
+      ],
+      "target": "A1_D3",
+      "signal": "axis1:internal"
+    },
+
+    {
+      "id": "A1_Q2_EXT",
+      "parentId": null,
+      "type": "question",
+      "text": "Looking back now — was there a moment today where you had more choice than you realized at the time?",
+      "options": [
+        "Yes — I can see it now",
+        "Maybe — I'm not sure",
+        "Not really — it was outside my control",
+        "I'm still too close to it to tell"
+      ],
+      "target": "A1_D3",
+      "signal": "axis1:external"
+    },
+
+    {
+      "id": "A1_D3",
+      "parentId": null,
+      "type": "decision",
+      "text": "",
+      "options": [
+        { "match": ["Most of it — I drove the day", "Some of it — I influenced what I could", "Yes — I can see it now", "Maybe — I'm not sure"], "next": "A1_R_INT" },
+        { "match": ["A little — it felt mostly out of my hands", "Barely — circumstances ran the show", "Not really — it was outside my control", "I'm still too close to it to tell"], "next": "A1_R_EXT" }
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A1_R_INT",
+      "parentId": "A1_D3",
+      "type": "reflection",
+      "text": "You see your hand in what happened today. That's agency — not the belief that you control everything, but the habit of looking for where you have a say. Most people skip that step. You didn't.",
+      "options": [],
+      "target": "BRIDGE_1_2",
+      "signal": "axis1:internal"
+    },
+
+    {
+      "id": "A1_R_EXT",
+      "parentId": "A1_D3",
+      "type": "reflection",
+      "text": "Tough days pull attention outward — to what others did or didn't do, to circumstances that felt fixed. That's a natural response. But somewhere in today, you made a call — even a small one. Hold onto that.",
+      "options": [],
+      "target": "BRIDGE_1_2",
+      "signal": "axis1:external"
+    },
+
+    {
+      "id": "BRIDGE_1_2",
+      "parentId": null,
+      "type": "bridge",
+      "text": "Now let's shift from how you handled things — to what you gave.",
+      "options": [],
+      "target": "A2_OPEN",
+      "signal": null
+    },
+
+    {
+      "id": "A2_OPEN",
+      "parentId": "BRIDGE_1_2",
+      "type": "question",
+      "text": "Think about one interaction you had today — with a colleague, manager, or client. Which of these fits best?",
+      "options": [
+        "I helped someone with something outside my job",
+        "I did something extra without being asked",
+        "I felt my effort wasn't noticed or credited",
+        "I was frustrated others weren't doing their share"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A2_D1",
+      "parentId": "A2_OPEN",
+      "type": "decision",
+      "text": "",
+      "options": [
+        { "match": ["I helped someone with something outside my job", "I did something extra without being asked"], "next": "A2_Q1_CONT" },
+        { "match": ["I felt my effort wasn't noticed or credited", "I was frustrated others weren't doing their share"], "next": "A2_Q1_ENT" }
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A2_Q1_CONT",
+      "parentId": "A2_D1",
+      "type": "question",
+      "text": "When you helped or contributed today — what was driving it?",
+      "options": [
+        "I genuinely wanted to — it felt right",
+        "I knew it would make a difference",
+        "I hoped it would be noticed",
+        "It was expected of me, so I did it"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A2_D2_CONT",
+      "parentId": "A2_Q1_CONT",
+      "type": "decision",
+      "text": "",
+      "options": [
+        { "match": ["I genuinely wanted to — it felt right", "I knew it would make a difference"], "next": "A2_Q2" },
+        { "match": ["I hoped it would be noticed", "It was expected of me, so I did it"], "next": "A2_Q2" }
+      ],
+      "target": null,
+      "signal": "axis2:contribution"
+    },
+
+    {
+      "id": "A2_Q1_ENT",
+      "parentId": "A2_D1",
+      "type": "question",
+      "text": "That frustration about recognition or fairness — how long did it stay with you?",
+      "options": [
+        "Most of the day — it's still there",
+        "A few hours, then I let it go",
+        "I noticed it and moved on quickly",
+        "It spiked and then faded"
+      ],
+      "target": null,
+      "signal": "axis2:entitlement"
+    },
+
+    {
+      "id": "A2_D2_ENT",
+      "parentId": "A2_Q1_ENT",
+      "type": "decision",
+      "text": "",
+      "options": [
+        { "match": ["Most of the day — it's still there", "A few hours, then I let it go"], "next": "A2_Q2" },
+        { "match": ["I noticed it and moved on quickly", "It spiked and then faded"], "next": "A2_Q2" }
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A2_Q2",
+      "parentId": null,
+      "type": "question",
+      "text": "Honestly — when you think about what work owes you right now, what comes to mind first?",
+      "options": [
+        "More recognition for what I've been putting in",
+        "Clearer growth opportunities",
+        "Not much — I feel fairly treated",
+        "The chance to do more meaningful work"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A2_D3",
+      "parentId": "A2_Q2",
+      "type": "decision",
+      "text": "",
+      "options": [
+        { "match": ["Not much — I feel fairly treated", "The chance to do more meaningful work"], "next": "A2_R_CONT" },
+        { "match": ["More recognition for what I've been putting in", "Clearer growth opportunities"], "next": "A2_R_ENT" }
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A2_R_CONT",
+      "parentId": "A2_D3",
+      "type": "reflection",
+      "text": "You spent today thinking about what you could give — not just what you'd get back. That orientation is rarer than it sounds. It's also what makes teams actually function.",
+      "options": [],
+      "target": "BRIDGE_2_3",
+      "signal": "axis2:contribution"
+    },
+
+    {
+      "id": "A2_R_ENT",
+      "parentId": "A2_D3",
+      "type": "reflection",
+      "text": "Noticing when your effort isn't matched or recognized is a legitimate feeling. The question worth sitting with: are you keeping score because it helps you contribute better, or because it's become the frame for everything?",
+      "options": [],
+      "target": "BRIDGE_2_3",
+      "signal": "axis2:entitlement"
+    },
+
+    {
+      "id": "BRIDGE_2_3",
+      "parentId": null,
+      "type": "bridge",
+      "text": "You've looked at how you acted and what you gave. Now let's widen the lens — who else was in your day?",
+      "options": [],
+      "target": "A3_OPEN",
+      "signal": null
+    },
+
+    {
+      "id": "A3_OPEN",
+      "parentId": "BRIDGE_2_3",
+      "type": "question",
+      "text": "When you think about today's biggest challenge, who comes to mind first?",
+      "options": [
+        "Just me — it was mine to solve",
+        "My team — we were all in it",
+        "A specific colleague who had it harder than me",
+        "The customer or end user we're ultimately serving"
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A3_D1",
+      "parentId": "A3_OPEN",
+      "type": "decision",
+      "text": "",
+      "options": [
+        { "match": ["Just me — it was mine to solve"], "next": "A3_Q1_SELF" },
+        { "match": ["My team — we were all in it", "A specific colleague who had it harder than me", "The customer or end user we're ultimately serving"], "next": "A3_Q1_WIDE" }
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A3_Q1_SELF",
+      "parentId": "A3_D1",
+      "type": "question",
+      "text": "Staying focused on your own work is often necessary. But did you notice anyone else's situation today — even briefly?",
+      "options": [
+        "Yes — I noticed but didn't act on it",
+        "Yes — and I did something small",
+        "Not really — I was too heads-down",
+        "I thought about it but wasn't sure how to help"
+      ],
+      "target": "A3_D2",
+      "signal": "axis3:self"
+    },
+
+    {
+      "id": "A3_Q1_WIDE",
+      "parentId": "A3_D1",
+      "type": "question",
+      "text": "You kept others in view today. Did that awareness change how you acted?",
+      "options": [
+        "Yes — I adjusted what I was doing because of them",
+        "Somewhat — I thought about them but stayed on my own path",
+        "Not really — I noticed but didn't change anything",
+        "I'm not sure — it was more intuitive than deliberate"
+      ],
+      "target": "A3_D2",
+      "signal": "axis3:altrocentric"
+    },
+
+    {
+      "id": "A3_D2",
+      "parentId": null,
+      "type": "decision",
+      "text": "",
+      "options": [
+        { "match": ["Yes — I noticed but didn't act on it", "Not really — I was too heads-down", "I thought about it but wasn't sure how to help"], "next": "A3_R_SELF" },
+        { "match": ["Yes — and I did something small", "Yes — I adjusted what I was doing because of them", "Somewhat — I thought about them but stayed on my own path", "Not really — I noticed but didn't change anything", "I'm not sure — it was more intuitive than deliberate"], "next": "A3_R_WIDE" }
+      ],
+      "target": null,
+      "signal": null
+    },
+
+    {
+      "id": "A3_R_SELF",
+      "parentId": "A3_D2",
+      "type": "reflection",
+      "text": "Staying focused on your own work isn't selfish — it's often what's needed. But the days that feel most meaningful usually have someone else in them. Tomorrow: pick one person and just notice what they're carrying.",
+      "options": [],
+      "target": "SUMMARY",
+      "signal": "axis3:self"
+    },
+
+    {
+      "id": "A3_R_WIDE",
+      "parentId": "A3_D2",
+      "type": "reflection",
+      "text": "You kept others in view today. That's not selflessness — it's perspective. It's also what makes work feel like more than a transaction. You contributed to something beyond your own task list.",
+      "options": [],
+      "target": "SUMMARY",
+      "signal": "axis3:altrocentric"
+    },
+
+    {
+      "id": "SUMMARY",
+      "parentId": null,
+      "type": "summary",
+      "text": "Today's reflection:\n\nLocus — {axis1.dominant}\nOrientation — {axis2.dominant}\nRadius — {axis3.dominant}\n\n{summary_reflection}",
+      "options": [],
+      "target": "END",
+      "signal": null,
+      "summary_templates": {
+        "internal_contribution_altrocentric": "You showed up with agency, gave without keeping score, and kept others in view. That's a rare combination. Days like this compound.",
+        "internal_contribution_self": "You owned your day and gave to those around you. Widening your lens a little further — to your team or end user — might be the next edge.",
+        "internal_entitlement_altrocentric": "You navigated today with purpose and genuine concern for others. The thread to pull on: what would shift if you focused a little less on what you're owed?",
+        "internal_entitlement_self": "You stayed in the driver's seat today — that's real. The opportunity ahead: redirecting some of that energy toward others, and from receiving toward giving.",
+        "external_contribution_altrocentric": "You gave generously and kept others in your field of view, even on a day that didn't fully cooperate. That's character showing up under pressure.",
+        "external_contribution_self": "You gave today, even when the day resisted. Looking for the small choices you had — even on hard days — can help you carry that generosity further.",
+        "external_entitlement_self": "Today felt like it happened to you. That's a real experience. The reflection: somewhere in there, you made choices — and tomorrow, you'll make more.",
+        "external_entitlement_altrocentric": "Even on a day where things felt out of your hands, you kept others in view. That counts. Tomorrow: look for one moment where you had a say."
+      }
+    },
+
+    {
+      "id": "END",
+      "parentId": "SUMMARY",
+      "type": "end",
+      "text": "See you tomorrow.",
+      "options": [],
+      "target": null,
+      "signal": null
+    }
+
+  ]
+}
